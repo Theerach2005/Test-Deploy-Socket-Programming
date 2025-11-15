@@ -5,8 +5,8 @@ import { Server as SocketIOServer } from 'socket.io'
 import { prisma } from './lib/prisma/client'
 
 const dev = process.env.NODE_ENV !== 'production'
-const hostname = 'localhost'
-const port = 3000
+const hostname = process.env.HOSTNAME || undefined
+const port = parseInt(process.env.PORT || '3000', 10)
 
 const app = next({ dev, hostname, port })
 const handle = app.getRequestHandler()
@@ -33,9 +33,9 @@ app.prepare().then(() => {
 
   const io = new SocketIOServer(server, {
     cors: {
-      origin: '*',
-      methods: ['GET', 'POST'],
-    },
+      origin: "https://project-socket-programming.onrender.com",
+      methods: ["GET", "POST"]
+    }
   })
 
   // Track online users
@@ -174,6 +174,6 @@ app.prepare().then(() => {
   })
 
   server.listen(port, () => {
-    console.log(`> Ready on http://${hostname}:${port}`)
+    console.log(`> Ready on port ${port}`)
   })
 })
